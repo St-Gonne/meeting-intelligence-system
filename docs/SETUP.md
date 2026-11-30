@@ -167,6 +167,11 @@ mi ollama status
 ```
 
 The [Ollama import guide](https://docs.ollama.com/import) explains the create step.
+The managed service restarts after either a clean exit or a crash. If you're
+updating an existing MeetingIntel-managed service, rerun `mi ollama install`
+while the service is idle to apply the new launchd policy. Use `mi ollama stop`
+to unload it intentionally.
+
 The service must have OLLAMA_MAX_LOADED_MODELS=1; the managed installer supplies it.
 The alias digest must match the recorded baseline. Upstream tags/Ollama versions
 can change the result. Recover the recorded baseline or review a deliberate model

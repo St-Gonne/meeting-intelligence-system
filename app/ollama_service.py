@@ -159,7 +159,7 @@ def render_launch_agent(
             "OLLAMA_MAX_LOADED_MODELS": "1",
         },
         "RunAtLoad": True,
-        "KeepAlive": {"SuccessfulExit": False},
+        "KeepAlive": True,
         "ThrottleInterval": RESTART_THROTTLE_SECONDS,
         "ProcessType": "Background",
         "StandardOutPath": str(paths.stdout_log),
@@ -542,6 +542,8 @@ class OllamaServiceManager:
             raise ServiceConflict(_conflict_message(conflicts))
         if not launch.loaded:
             self.launchctl.bootstrap(self.paths.plist)
+        elif launch.pid is None:
+            self.launchctl.kickstart(SERVICE_LABEL)
 
     def restart(self) -> None:
         self._validate_binary()

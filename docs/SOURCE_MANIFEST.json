@@ -9,7 +9,8 @@
     "explicit Qwen/Whisper selection",
     "AI-assisted setup and phone onboarding",
     "2026-11-06 compatible dependency security updates and explicit ML blocker",
-    "2026-11-30 coherent OpenTelemetry security update"
+    "2026-11-30 coherent OpenTelemetry security update",
+    "2026-11-30 managed Ollama restart and loaded-agent recovery"
   ],
   "files": [
     {
@@ -322,9 +323,9 @@
     },
     {
       "path": "app/ollama_service.py",
-      "release_sha256": "24ffa9c2a8e0a20eb9e03a3ab56cffaa5002b66c5bcda7b2abca43c01bc0e573",
+      "release_sha256": "d276b3ec8ae39291aaad828550e832574d012508579046bcda4fbc988851599c",
       "source_sha256": "24ffa9c2a8e0a20eb9e03a3ab56cffaa5002b66c5bcda7b2abca43c01bc0e573",
-      "adapted": false
+      "adapted": true
     },
     {
       "path": "app/phone_drive_fetch.py",
@@ -652,9 +653,9 @@
     },
     {
       "path": "app/test_ollama_service.py",
-      "release_sha256": "c1a051dfeba37eb80c40a785522b63e4295891c506f6ffba0388131ee6528a18",
+      "release_sha256": "6e720c1171ec4f74f648641b7882f96975ecce3deeb0709bcc70555873ff17b2",
       "source_sha256": "c1a051dfeba37eb80c40a785522b63e4295891c506f6ffba0388131ee6528a18",
-      "adapted": false
+      "adapted": true
     },
     {
       "path": "app/test_phone_drive_fetch.py",
