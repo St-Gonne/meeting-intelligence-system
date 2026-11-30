@@ -8,7 +8,8 @@
     "single-service public GPU admission",
     "explicit Qwen/Whisper selection",
     "AI-assisted setup and phone onboarding",
-    "2026-11-06 compatible dependency security updates and explicit ML blocker"
+    "2026-11-06 compatible dependency security updates and explicit ML blocker",
+    "2026-11-30 coherent OpenTelemetry security update"
   ],
   "files": [
     {
@@ -41,7 +42,7 @@
     {
       "path": "app/config/requirements-whispermlx-snapshot.txt",
       "new_public_file": true,
-      "release_sha256": "9560a29924f19535d00a111614590cf51da7b4763e0ccc8ac7ad677b3eaebe19"
+      "release_sha256": "17d766163bdd7556b1a3ae7010b547c823a2114c4cd90d62498f4640d20c2c24"
     },
     {
       "path": "app/config/runtime-versions.json",
@@ -885,7 +886,7 @@
     },
     {
       "path": "docs/DEPENDENCY_SECURITY.md",
-      "release_sha256": "5684af8eb3401d6d0f6d39348f31fcf4683e7b9fb0bc64c499ffe380d6e2160a",
+      "release_sha256": "6bdae1e12691e7816a978e9bfd6a0d0647447f01be654146c9aa8672a663e171",
       "new_public_file": true
     }
   ]
