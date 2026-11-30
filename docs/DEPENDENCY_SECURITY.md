@@ -1,4 +1,4 @@
-# Dependency security — 6 November 2026
+# Dependency security — 30 November 2026
 
 Full runtime setup is **not security-cleared**. The model-free demos and synthetic
 suite do not require the affected runtime. Qwen transcription still depends on
@@ -11,7 +11,7 @@ The security-updated baseline requirements retain the existing ML core versions
 and update Certifi, Filelock, Pip, Setuptools and urllib3 in both environments;
 msgpack in Qwen; and aiohttp, Lightning/PyTorch Lightning, Mako, multidict, NLTK
 and Pillow in Whisper. The complete tightly coupled OpenTelemetry family moves
-to 1.45.1 / 0.66b1. New required companion packages and yarl 1.25.1 are pinned.
+to 1.45.2 / 0.66b2. New required companion packages and yarl 1.25.1 are pinned.
 
 Certifi is 2026.10.23, newer than the advisory's first patched release. These files
 are derived from the September working snapshots, not exact installed-environment
@@ -36,7 +36,13 @@ as false positives, load untrusted model artifacts, or describe a Qwen-only
 transcription choice as avoiding this blocker. A maintained compatible upstream
 combination or a scoped replacement needs independent validation first.
 
+Dependabot PR #17 also moves Whisper's Torch outside its existing audio and
+vision constraints, and rolls Qwen's Transformers back from 5.17.0 to 5.9.0.
+Its grouped changes are unsuitable for routine maintenance.
+
 ## Validation and limits
+
+The installation and integration results below concern the 6 November baseline.
 
 - Both complete updated requirement lists passed pip `--dry-run --ignore-installed`
   resolution on Apple Silicon / Python 3.11.15. Resolution is not installation.
@@ -56,4 +62,4 @@ models, recordings and account configuration throughout.
 
 Primary metadata: [WhisperMLX 3.12.2](https://pypi.org/pypi/whispermlx/3.12.2/json),
 [WhisperMLX 3.14.0](https://pypi.org/pypi/whispermlx/3.14.0/json),
-[OpenTelemetry SDK 1.45.1](https://pypi.org/pypi/opentelemetry-sdk/1.45.1/json).
+[OpenTelemetry SDK 1.45.2](https://pypi.org/pypi/opentelemetry-sdk/1.45.2/json).
