@@ -126,7 +126,7 @@ class OllamaServiceTests(unittest.TestCase):
             payload["EnvironmentVariables"],
         )
         self.assertTrue(payload["RunAtLoad"])
-        self.assertEqual({"SuccessfulExit": False}, payload["KeepAlive"])
+        self.assertIs(payload["KeepAlive"], True)
         self.assertEqual(10, payload["ThrottleInterval"])
         self.assertNotIn("create", json.dumps(payload))
         self.assertNotIn("pull", json.dumps(payload))
@@ -154,6 +154,20 @@ class OllamaServiceTests(unittest.TestCase):
         self.assertEqual(0o600, stat.S_IMODE(self.paths.stdout_log.stat().st_mode))
         self.assertEqual(0o600, stat.S_IMODE(self.paths.stderr_log.stat().st_mode))
         self.assertEqual(0o600, stat.S_IMODE(self.paths.plist.stat().st_mode))
+
+    def test_install_updates_the_previous_restart_policy(self):
+        self.install()
+        previous = plistlib.loads(self.paths.plist.read_bytes())
+        previous["KeepAlive"] = {"SuccessfulExit": False}
+        self.paths.plist.write_bytes(plistlib.dumps(previous))
+        self.launchctl.calls.clear()
+
+        self.install()
+
+        current = plistlib.loads(self.paths.plist.read_bytes())
+        self.assertIs(current["KeepAlive"], True)
+        lifecycle_calls = [call[0] for call in self.launchctl.calls if call[0] in {"bootout", "bootstrap"}]
+        self.assertEqual(["bootout", "bootstrap"], lifecycle_calls)
 
     def test_install_rolls_back_plist_and_loaded_state_when_bootstrap_fails(self):
         self.install()
@@ -230,6 +244,14 @@ class OllamaServiceTests(unittest.TestCase):
         self.install()
         self.inspector.current = (ListenerInfo("127.0.0.1", 11434, "Ollama.app", 4321),)
         self.manager.start()
+
+    def test_start_kickstarts_loaded_agent_without_a_process(self):
+        self.install()
+        self.launchctl.pid = None
+
+        self.manager.start()
+
+        self.assertIn(("kickstart", SERVICE_LABEL, "False"), self.launchctl.calls)
 
     def test_status_reports_default_port_competition_separately_from_managed_port(self):
         self.install()
