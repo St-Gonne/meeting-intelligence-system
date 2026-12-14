@@ -142,7 +142,7 @@
       "path": "app/meetingintel_canary.py",
       "source_sha256": "8c3338fc874f62d527f0d02730408bca5767914f75becf9900add91c4329ebe2",
       "adapted": true,
-      "release_sha256": "b5ae6c7ae9d6c6dc873ca1822562de829cf36c795ec1cf3816a780ff05cc454f"
+      "release_sha256": "6607979a6496ef915c65a7571e7e843f38c78018fa4d2302408ccfc3434dcb45"
     },
     {
       "path": "app/meetingintel_capture_alert.py",
@@ -487,7 +487,7 @@
       "path": "app/test_meetingintel_canary.py",
       "source_sha256": "25678cded752ff4de988649c0957e350c78ae37287f81b119bdf665a00d60164",
       "adapted": true,
-      "release_sha256": "950a30977091b1307658f3c8875cf202a5fbcb7158ea26cce1ca87d8ff1910c7"
+      "release_sha256": "58a39a29a1b2db82339b35ebd9a7db54f273f483fd204eb2e1f76d864034ec93"
     },
     {
       "path": "app/test_meetingintel_capture_alert.py",
