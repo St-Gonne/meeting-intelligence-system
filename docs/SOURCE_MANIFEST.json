@@ -104,9 +104,9 @@
     },
     {
       "path": "app/laptop_capture_guard.py",
-      "source_sha256": "b7ad60e3a73f38aaeb094193adbd9cb57d0fa18493a9c370dc5e9fa590988924",
+      "source_sha256": "bf0376e5c98d29df84b3ffe94cae76ccaab075e460ec7240da8d8041ee42ec4e",
       "adapted": false,
-      "release_sha256": "b7ad60e3a73f38aaeb094193adbd9cb57d0fa18493a9c370dc5e9fa590988924"
+      "release_sha256": "bf0376e5c98d29df84b3ffe94cae76ccaab075e460ec7240da8d8041ee42ec4e"
     },
     {
       "path": "app/laptop_capture_ingest.py",
@@ -311,7 +311,7 @@
     },
     {
       "path": "app/obs_capture_probe.py",
-      "release_sha256": "030b8179797f378a4f12ab8bc98074e2c6f1b2011961046a17f67bad722d14c3",
+      "release_sha256": "2f9be4233c5b7d8dfbc3a7f0df873809d5cc706e46b4f5e5e373def81597389e",
       "source_sha256": "ff4bea6f32e6bbfd131e6aacc262132b73a5a7d039c43646a9c8f168fe2665ba",
       "adapted": true
     },
@@ -449,9 +449,9 @@
     },
     {
       "path": "app/test_laptop_capture_guard.py",
-      "source_sha256": "85809293c5984b276a71a5937ac73e78574ea53c04d6c6e56628c6c882e889b9",
-      "adapted": false,
-      "release_sha256": "85809293c5984b276a71a5937ac73e78574ea53c04d6c6e56628c6c882e889b9"
+      "source_sha256": "c748020ba99a57c6ac72c7d341e63ec869736cf453f7698111caa430e9fbdab0",
+      "adapted": true,
+      "release_sha256": "e9eb3dcc9551641e32d9d09266b2cc446751ba11ba291a6b5d22d811517fbd86"
     },
     {
       "path": "app/test_laptop_capture_ingest.py",
@@ -641,9 +641,9 @@
     },
     {
       "path": "app/test_obs_capture_probe.py",
-      "release_sha256": "c08153cd83db70ad07f6d62db920741059309a4e03564ed833a5ea3502afb314",
+      "release_sha256": "841d6013d0f42600a25633f1ca8198564c9b1206228a17e97b77ee3a99278731",
       "source_sha256": "c08153cd83db70ad07f6d62db920741059309a4e03564ed833a5ea3502afb314",
-      "adapted": false
+      "adapted": true
     },
     {
       "path": "app/test_ollama_endpoint.py",

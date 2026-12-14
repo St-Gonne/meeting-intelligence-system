@@ -28,7 +28,8 @@ class GuardPureFunctionTests(unittest.TestCase):
             executable.parent.mkdir(parents=True)
             executable.write_bytes(b"synthetic")
             (app / "Contents" / "Info.plist").write_bytes(b"synthetic")
-            command = guard.build_keep_awake_command(executable)
+            command = guard.build_keep_awake_command(executable, "--meetingintel-launch=test")
+            self.assertIn("--meetingintel-launch=test", command)
         self.assertEqual("/usr/bin/caffeinate", command[0])
         self.assertIn("-dimsu", command)
         self.assertEqual("/usr/bin/open", command[2])
@@ -340,7 +341,7 @@ class GuardMonitorTests(unittest.TestCase):
         listener = mock.Mock(returncode=0, stdout="p123\n")
         exact_process = mock.Mock(
             returncode=0,
-            stdout=str(executable) + " --minimize-to-tray\n",
+            stdout=str(executable) + " --minimize-to-tray --meetingintel-launch=test\n",
         )
         with mock.patch(
             "laptop_capture_guard.subprocess.run",
@@ -348,8 +349,14 @@ class GuardMonitorTests(unittest.TestCase):
         ):
             self.assertEqual(
                 123,
-                guard.resolve_controlled_obs_pid(executable),
+                guard.resolve_controlled_obs_pid(executable, "--meetingintel-launch=test"),
             )
+
+    def test_other_launch_of_same_executable_is_rejected(self) -> None:
+        listener = mock.Mock(returncode=0, stdout="p123\n")
+        other = mock.Mock(returncode=0, stdout="/tmp/OBS --meetingintel-launch=test2")
+        with mock.patch("laptop_capture_guard.subprocess.run", side_effect=[listener, other]):
+            self.assertIsNone(guard.resolve_controlled_obs_pid(Path("/tmp/OBS"), "--meetingintel-launch=test"))
 
     def test_controlled_pid_rejects_wrong_executable(self) -> None:
         listener = mock.Mock(returncode=0, stdout="p123\n")
@@ -363,7 +370,7 @@ class GuardMonitorTests(unittest.TestCase):
         ):
             self.assertIsNone(
                 guard.resolve_controlled_obs_pid(
-                    Path("/Applications/OBS.app/Contents/MacOS/OBS")
+                    Path("/Applications/OBS.app/Contents/MacOS/OBS"), "--meetingintel-launch=test"
                 )
             )
 

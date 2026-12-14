@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 import configparser
+import json
 import os
 import plistlib
 import tempfile
@@ -81,6 +82,16 @@ class ObsCaptureProbeTests(unittest.TestCase):
             self.assertEqual(0o700, private_root.stat().st_mode & 0o777)
             backup = global_ini.with_name("global.ini.before-meetingintel-capture")
             self.assertIn("FirstRun=true", backup.read_text())
+
+    def test_disable_after_plugin_migration(self) -> None:
+        with tempfile.TemporaryDirectory() as directory:
+            ini = Path(directory) / "global.ini"
+            ini.write_text("[General]\n")
+            plugin = ini.parent / "plugin_config/obs-websocket/config.json"
+            plugin.parent.mkdir(parents=True)
+            plugin.write_text('{"server_enabled":true,"server_port":4455}')
+            probe.set_websocket_enabled(False, global_ini=ini)
+            self.assertEqual(json.loads(plugin.read_text()), {"server_enabled": False, "server_port": 4455})
 
     def test_existing_password_is_reused_not_rotated(self) -> None:
         with tempfile.TemporaryDirectory() as temporary:
