@@ -115,11 +115,26 @@ class CanaryTests(unittest.TestCase):
     def test_prestart_deferral_does_not_consume_the_week(self):
         with patch.object(canary.runtime, 'status', return_value={'active': False}), \
              patch.object(canary.gpu_lock, 'loaded', return_value=[]), patch.object(canary.gpu_lock, 'Session') as session:
-            session.return_value.__enter__.return_value.run.return_value.returncode = 75
+            session.return_value.__enter__.return_value.run.return_value.returncode = 3
             self.assertEqual(canary.due()['status'], 'deferred_busy')
             self.clock.now.return_value = datetime(2026, 10, 6, 2, tzinfo=canary.IST)
             self.assertEqual(canary.due()['status'], 'deferred_busy')
             self.assertEqual(session.call_count, 2)
+
+    def test_cleanup_failure_cannot_publish_success(self):
+        with patch.object(canary.runtime, 'status', return_value={'active': False}), \
+             patch.object(canary.gpu_lock, 'loaded', return_value=[]), patch.object(canary.gpu_lock, 'Session') as session:
+            session.return_value.__enter__.return_value.run.return_value.returncode = 0
+            session.return_value.__exit__.side_effect = RuntimeError('cleanup failed')
+            self.assertEqual(canary.due()['status'], 'failed')
+            self.assertIsNone(canary.runtime._read_json(canary._root(), 'receipt.json'))
+
+    def test_unrelated_exit_75_is_a_failed_attempt(self):
+        with patch.object(canary.runtime, 'status', return_value={'active': False}), \
+             patch.object(canary.gpu_lock, 'loaded', return_value=[]), patch.object(canary.gpu_lock, 'Session') as session:
+            session.return_value.__enter__.return_value.run.return_value.returncode = 75
+            self.assertEqual(canary.due()['status'], 'failed')
+            self.assertEqual(canary.due()['status'], 'not_due')
 
     def test_config_requires_exact_two_lanes_and_no_symlink(self):
         with self.assertRaises(ValueError):
