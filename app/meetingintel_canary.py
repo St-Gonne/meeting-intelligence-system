@@ -25,6 +25,10 @@ from meetingintel_audio_tools import audio_tool_environment
 IST = configured_timezone()
 
 
+# Only lock contention can restore the previous schedule.
+_WORKER_BUSY = 3
+
+
 def _root(create=False):
     path = learning._root() / 'canary'
     if not path.is_absolute() or '..' in path.parts or any(p.is_symlink() for p in (path, *path.parents)):
@@ -103,11 +107,11 @@ def due():
                 runtime._write_json(root, 'schedule.json', schedule)
                 result = session.run([sys.executable, str(Path(__file__).resolve()), 'worker', str(run), previous['next_lane']],
                                      capture_output=True, env=dict(os.environ, MI_CANARY='1', MI_ORIGIN='scheduled', MI_ACTOR='scheduler'))
-                if result.returncode == 75 and not (run / 'full-started.json').exists():
+                if result.returncode == _WORKER_BUSY:
                     runtime._write_json(root, 'schedule.json', previous)
-                category = 'passed' if result.returncode == 0 else 'deferred_busy' if result.returncode == 75 else 'failed'
-                runtime._write_json(root, 'receipt.json', {'at': current.isoformat(), 'status': category, 'lane': previous['next_lane']})
-                return {'status': category}
+            category = 'passed' if result.returncode == 0 else 'deferred_busy' if result.returncode == _WORKER_BUSY else 'failed'
+            runtime._write_json(root, 'receipt.json', {'at': current.isoformat(), 'status': category, 'lane': previous['next_lane']})
+            return {'status': category}
         finally:
             os.close(fd)
     except gpu_lock.Deferred:
@@ -229,7 +233,7 @@ def worker(run, lane):
         with runtime.operation_lock('processing'), audio_tool_environment():
             return _checks(config, run, lane)
     except runtime.BusyError:
-        return 75
+        return _WORKER_BUSY
     except Exception:
         return 1
     finally:
