@@ -38,7 +38,7 @@ DEFAULT_PROFILE = "MeetingIntel Capture Guard"
 DEFAULT_SCENE = "MeetingIntel Capture Guard"
 DEFAULT_SEGMENT_SECONDS = 15 * 60
 DEFAULT_POLL_SECONDS = 2.0
-OBS_START_TIMEOUT_SECONDS = 20.0
+OBS_START_TIMEOUT_SECONDS = 60.0
 RECORD_START_TIMEOUT_SECONDS = 10.0
 SOURCE_LOSS_PATTERNS = (
     "Stream stopped as no capture source",
@@ -174,7 +174,7 @@ def validate_proof_session_root(path: Path) -> Path:
     return validate_session_root(path, PROOF_ROOT)
 
 
-def build_keep_awake_command(obs_executable: Path) -> list[str]:
+def build_keep_awake_command(obs_executable: Path, launch_tag: str) -> list[str]:
     if not obs_executable.is_file():
         raise GuardError(f"OBS executable is unavailable: {obs_executable}")
     obs_app = obs_executable.parents[2]
@@ -189,6 +189,7 @@ def build_keep_awake_command(obs_executable: Path) -> list[str]:
         "-j",
         str(obs_app),
         "--args",
+        launch_tag,
         "--websocket_ipv4_only",
         "--minimize-to-tray",
         "--disable-updater",
@@ -681,6 +682,7 @@ def stop_recording_safely() -> bool:
 
 def resolve_controlled_obs_pid(
     obs_executable: Path,
+    launch_tag: str,
     port: int = obs_probe.DEFAULT_WEBSOCKET_PORT,
 ) -> int | None:
     try:
@@ -710,7 +712,7 @@ def resolve_controlled_obs_pid(
     pid = next(iter(pids))
     try:
         process_info = subprocess.run(
-            ["/bin/ps", "-p", str(pid), "-o", "command="],
+            ["/bin/ps", "-ww", "-p", str(pid), "-o", "command="],
             check=False,
             capture_output=True,
             text=True,
@@ -721,8 +723,8 @@ def resolve_controlled_obs_pid(
     command = process_info.stdout.strip()
     executable_text = str(obs_executable)
     if process_info.returncode != 0 or not (
-        command == executable_text
-        or command.startswith(executable_text + " ")
+        command.startswith(executable_text + " ")
+        and launch_tag in command[len(executable_text):].split()
     ):
         return None
     return pid
@@ -965,7 +967,8 @@ def _run_guard(config: GuardConfig, state: GuardState) -> int:
             )
         obs_probe.configure_authenticated_websocket()
         control_enabled = True
-        command = build_keep_awake_command(config.obs_executable)
+        launch_tag = f"--meetingintel-launch={state.capture_id}"
+        command = build_keep_awake_command(config.obs_executable, launch_tag)
         obs_process = subprocess.Popen(
             command,
             stdout=subprocess.DEVNULL,
@@ -974,7 +977,7 @@ def _run_guard(config: GuardConfig, state: GuardState) -> int:
         )
         log_path = wait_for_obs()
         active_log_path = log_path
-        obs_pid = resolve_controlled_obs_pid(config.obs_executable)
+        obs_pid = resolve_controlled_obs_pid(config.obs_executable, launch_tag)
         if obs_pid is None:
             raise GuardError("controlled OBS process could not be verified")
         check_stop_requested(state)

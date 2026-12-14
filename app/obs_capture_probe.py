@@ -8,6 +8,7 @@ from __future__ import annotations
 from mi_paths import public_path
 
 import configparser
+import json
 import os
 import plistlib
 import secrets
@@ -200,6 +201,15 @@ def set_websocket_enabled(
     parser.optionxform = str
     with global_ini.open("r", encoding="utf-8") as handle:
         parser.read_file(handle)
+    plugin = global_ini.parent / "plugin_config/obs-websocket/config.json"
+    if plugin.is_file():
+        settings = json.loads(plugin.read_text(encoding="utf-8"))
+        if not isinstance(settings, dict):
+            raise ValueError("Invalid OBS WebSocket plugin settings")
+        settings["server_enabled"] = enabled
+        _atomic_write(plugin, json.dumps(settings, indent=2) + "\n")
+        if not parser.has_section("OBSWebSocket"):
+            return
     if not parser.has_section("OBSWebSocket"):
         raise ValueError("OBS WebSocket is not configured")
     parser.set("OBSWebSocket", "ServerEnabled", "true" if enabled else "false")
