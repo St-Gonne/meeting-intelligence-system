@@ -1,6 +1,5 @@
-# Security-updated baseline, 2026-11-06; Apple Silicon / Python 3.11.
-# Based on the installed 2026-09-16 snapshot; fresh-machine inference is unverified.
-# See docs/DEPENDENCY_SECURITY.md for unresolved ML dependencies.
+# Public runtime requirements for Apple Silicon / Python 3.11.
+# See docs/DEPENDENCY_SECURITY.md for validation and remaining alerts.
 annotated-doc==0.0.5
 anyio==4.15.1
 audioread==3.1.0
@@ -10,16 +9,19 @@ charset-normalizer==3.5.1
 click==8.5.0
 cloudpickle==3.1.2
 decorator==5.3.1
-filelock==4.2.1
+filelock==4.3.0
 fsspec==2026.7.0
 h11==0.16.0
 hf-xet==1.6.0
 httpcore==1.0.9
+httpcore2==2.18.2
 httpx==0.28.1
-huggingface_hub==1.31.0
+httpx2==2.18.2
+huggingface_hub==2.4.0
 idna==3.19
 Jinja2==3.1.6
 joblib==1.6.0
+kernels==0.19.3
 lazy-loader==0.5
 librosa==0.11.0
 llvmlite==0.49.0
@@ -51,10 +53,12 @@ soundfile==0.13.1
 soxr==1.1.0
 sympy==1.14.0
 threadpoolctl==3.6.0
-tokenizers==0.23.2
+tokenizers==0.23.3
+tomlkit==0.15.3
 torch==2.14.0
 tqdm==4.70.1
-transformers==5.17.0
+transformers==5.25.0
+truststore==0.10.5
 typer==0.27.2
 typing_extensions==4.16.0
 urllib3==2.8.0
