@@ -39,12 +39,12 @@
     {
       "path": "app/config/requirements-qwen-snapshot.txt",
       "new_public_file": true,
-      "release_sha256": "21ba1add6e061bb0b47549be11fbf0e00e30d09be266b7185059441273176d55"
+      "release_sha256": "9faf15eb53cf0b709815c0c1895b9990508f5da8a3334a762551dd12e1bc0b42"
     },
     {
       "path": "app/config/requirements-whispermlx-snapshot.txt",
       "new_public_file": true,
-      "release_sha256": "db48bb8e40ce219d7514633781baab27ea2075396c62be551685c4c1e6087080"
+      "release_sha256": "1f6ce85ba80d8a43cc98845866f4919cc00f1691c9036e0e3b1a1a9a522d8c9d"
     },
     {
       "path": "app/config/runtime-versions.json",
@@ -888,7 +888,7 @@
     },
     {
       "path": "docs/DEPENDENCY_SECURITY.md",
-      "release_sha256": "6bdae1e12691e7816a978e9bfd6a0d0647447f01be654146c9aa8672a663e171",
+      "release_sha256": "19f86585073c4ad5faba93cf776fdc67514b6cd348beb7650229f6a38893bc4c",
       "new_public_file": true
     }
   ]

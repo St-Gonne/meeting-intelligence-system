@@ -2,9 +2,9 @@
 
 Ask your coding AI to follow [AI_SETUP.md](AI_SETUP.md), or use these steps.
 Demos need Python 3.11 and run on macOS/Linux. Full processing targets an Apple
-Silicon Mac. Windows, full Linux processing and a universal minimum RAM are not
-established. Check available memory/disk before downloading the large analysis
-model; model files, duplicate caches and recordings need substantial space.
+Silicon Mac on macOS 15 or newer. Windows, full Linux processing and a universal
+minimum RAM are not established. Check available memory and disk before
+downloading the large analysis model; model files, duplicate caches and recordings need substantial space.
 
 ## 1. Run the demos first
 
@@ -47,13 +47,11 @@ python3.11 -m venv "$HOME/.local/share/meetingintel/runtimes/qwen"
 "$HOME/.local/share/meetingintel/runtimes/qwen/bin/python" -m pip install -r app/config/requirements-qwen-snapshot.txt
 ```
 
-Qwen and Whisper use different Torch/Transformers versions. Keep both environments
+Qwen and Whisper use different Torch versions. Keep both environments
 separate. The Whisper environment also supplies alignment and diarization when
 Qwen transcribes. If choosing only Whisper, the Qwen environment/download is optional.
-Both updated requirement lists passed pip dry-run resolution on Apple Silicon /
-Python 3.11 on 6 November. The changed libraries passed isolated smoke checks, but
-a fresh full runtime installation and real-audio inference remain unverified.
-Package availability on another machine is not guaranteed. If installation fails,
+See [dependency security status](DEPENDENCY_SECURITY.md) for current validation.
+Package availability on another machine can vary. If installation fails,
 retain the error and report the specific version. Do not silently replace the model/backend to claim success.
 
 ## 3. Download your model assets

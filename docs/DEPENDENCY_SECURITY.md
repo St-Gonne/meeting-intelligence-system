@@ -1,11 +1,34 @@
-# Dependency security — 30 November 2026
+# Dependency security
 
-Full runtime setup is **not security-cleared**. The model-free demos and synthetic
-suite do not require the affected runtime. Qwen transcription still depends on
-the Whisper environment for alignment and diarization, so selecting Qwen does not
-remove the shared-runtime risk.
+The current requirements target the open Torch, Transformers and Filelock
+advisories. Qwen uses Torch 2.14.0. The shared Whisper environment uses the
+matched WhisperMLX 4.0.0, Torch 2.15.0, TorchAudio 2.11.1, TorchVision 0.29.2
+and TorchCodec 0.17.0 versions, with the WhisperMLX-required pyannote update.
+Both environments pin Transformers 5.25.0, Hugging Face Hub 2.4.0,
+Tokenizers 0.23.3 and Filelock 4.3.0.
 
-## Compatible maintenance
+[Issue #15](https://github.com/St-Gonne/meeting-intelligence-system/issues/15)
+tracks validation and default-branch alert closure. The
+[Pillow alert](https://github.com/St-Gonne/meeting-intelligence-system/security/dependabot/213)
+has no patched version listed. Keep the full runtime security warning until
+remaining alerts have been reviewed. Use new environments and trusted model
+assets. Qwen still uses the shared Whisper runtime for alignment and diarization.
+
+## Apple Silicon validation
+
+Both requirement sets installed into separate macOS arm64 / Python 3.11
+environments and passed `pip check`. With cached models, the Qwen and
+WhisperMLX paths each transcribed the same 3.4-second
+[public speech fixture](https://docs.pytorch.org/audio/2.8.0/tutorials/audio_io_tutorial.html),
+aligned nine words, produced one anonymous speaker label, and exported the
+transcript. All 13 speaker-turn tests passed against the installed Whisper stack,
+including the upstream writer integration tests. This run used an English
+single-speaker clip. A real-call workflow and multilingual and multi-speaker
+accuracy still need separate validation.
+
+## November baseline
+
+### Compatible maintenance
 
 The security-updated baseline requirements retain the existing ML core versions
 and update Certifi, Filelock, Pip, Setuptools and urllib3 in both environments;
@@ -17,19 +40,18 @@ Certifi is 2026.10.23, newer than the advisory's first patched release. These fi
 are derived from the September working snapshots, not exact installed-environment
 freezes. No installed production environment is changed by editing them.
 
-## Remaining blocker: Torch and Transformers
+### Earlier Torch and Transformers blocker
 
 [Issue #15](https://github.com/St-Gonne/meeting-intelligence-system/issues/15)
-tracks the remaining advisories. The current WhisperMLX 3.12.2 and latest 3.14.0
-PyPI metadata both require Torch `~=2.8.0`, TorchAudio `~=2.8.0` and TorchVision
+tracked the remaining advisories. WhisperMLX 3.12.2 and 3.14.0
+both required Torch `~=2.8.0`, TorchAudio `~=2.8.0` and TorchVision
 `~=0.23.0`. Current open Torch advisories require releases beyond that constraint.
-The Whisper environment's Transformers 4.57.6 also has open advisories.
+The Whisper environment's Transformers 4.57.6 also had open advisories.
 
 Dependabot PR #14 proposes a major Torch/Transformers upgrade while leaving old
 TorchAudio/TorchVision and Hub/tokenizers pins. Updating only OpenTelemetry API
 also conflicts with its pinned SDK. That grouped proposal must not be merged as
-an ordinary security patch. Newer Qwen Torch/Transformers pins do not need those
-unrelated major upgrades for the currently observed alerts.
+an ordinary security patch. The advisories observed at that time primarily affected the Whisper pins.
 
 Do not force incompatible versions with `--no-deps`, dismiss the remaining alerts
 as false positives, load untrusted model artifacts, or describe a Qwen-only
@@ -40,9 +62,9 @@ Dependabot PR #17 also moves Whisper's Torch outside its existing audio and
 vision constraints, and rolls Qwen's Transformers back from 5.17.0 to 5.9.0.
 Its grouped changes are unsuitable for routine maintenance.
 
-## Validation and limits
+### November validation and limits
 
-The installation and integration results below concern the 6 November baseline.
+The installation and integration results below concern the 6 November baseline only.
 
 - Both complete updated requirement lists passed pip `--dry-run --ignore-installed`
   resolution on Apple Silicon / Python 3.11.15. Resolution is not installation.
