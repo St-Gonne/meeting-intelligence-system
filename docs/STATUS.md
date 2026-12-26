@@ -26,8 +26,7 @@ Recording metadata and phone filename timestamps currently require Asia/Kolkata.
 General timezone portability remains outside this release; unsupported settings
 fail before processing rather than creating invalid canonical sources.
 
-Dependency maintenance on 6 November updates compatible non-ML security pins and
-the matching OpenTelemetry family. Torch/Transformers advisories in the shared
-Whisper speaker runtime remain open and block a security-cleared full setup, even
-with Qwen transcription. See [dependency security status](DEPENDENCY_SECURITY.md)
-and [issue #15](https://github.com/St-Gonne/meeting-intelligence-system/issues/15).
+Dependency maintenance also targets Torch, Transformers and Filelock advisories
+in the shared Whisper speaker runtime and Qwen environment. Full setup remains
+under review. See the [dependency security status](DEPENDENCY_SECURITY.md) and
+[issue #15](https://github.com/St-Gonne/meeting-intelligence-system/issues/15).

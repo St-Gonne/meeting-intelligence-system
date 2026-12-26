@@ -10,7 +10,8 @@
     "AI-assisted setup and phone onboarding",
     "2026-11-06 compatible dependency security updates and explicit ML blocker",
     "2026-11-30 coherent OpenTelemetry security update",
-    "2026-11-30 managed Ollama restart and loaded-agent recovery"
+    "2026-11-30 managed Ollama restart and loaded-agent recovery",
+    "Targeted Torch, Transformers and Filelock runtime security updates"
   ],
   "files": [
     {
@@ -38,12 +39,12 @@
     {
       "path": "app/config/requirements-qwen-snapshot.txt",
       "new_public_file": true,
-      "release_sha256": "ed6238de7a5cfed743f9cfbfc38953764bfec3aff014c26f5fcd969e2a67148e"
+      "release_sha256": "9faf15eb53cf0b709815c0c1895b9990508f5da8a3334a762551dd12e1bc0b42"
     },
     {
       "path": "app/config/requirements-whispermlx-snapshot.txt",
       "new_public_file": true,
-      "release_sha256": "17d766163bdd7556b1a3ae7010b547c823a2114c4cd90d62498f4640d20c2c24"
+      "release_sha256": "1f6ce85ba80d8a43cc98845866f4919cc00f1691c9036e0e3b1a1a9a522d8c9d"
     },
     {
       "path": "app/config/runtime-versions.json",
@@ -377,7 +378,7 @@
     },
     {
       "path": "app/requirements-transcription-qwen.txt",
-      "release_sha256": "8457cd8b9844609ffc3aae15b05b524336afa604d858bcadcc636a3fc6192a2f",
+      "release_sha256": "48a6fc45664a5e8f9c5be399295a871b5e64cc168006b53b68231472f41623a7",
       "source_sha256": "8457cd8b9844609ffc3aae15b05b524336afa604d858bcadcc636a3fc6192a2f",
       "adapted": false
     },
@@ -887,7 +888,7 @@
     },
     {
       "path": "docs/DEPENDENCY_SECURITY.md",
-      "release_sha256": "6bdae1e12691e7816a978e9bfd6a0d0647447f01be654146c9aa8672a663e171",
+      "release_sha256": "19f86585073c4ad5faba93cf776fdc67514b6cd348beb7650229f6a38893bc4c",
       "new_public_file": true
     }
   ]
