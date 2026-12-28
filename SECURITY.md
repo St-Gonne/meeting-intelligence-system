@@ -4,8 +4,8 @@ This is an early local application. A green synthetic build does not certify the
 security of its model runtimes or establish real-call readiness.
 
 Read [current dependency status](docs/DEPENDENCY_SECURITY.md) before installing.
-The shared Whisper runtime has unresolved Torch/Transformers advisories tracked
-in [issue #15](https://github.com/St-Gonne/meeting-intelligence-system/issues/15).
+[Issue #15](https://github.com/St-Gonne/meeting-intelligence-system/issues/15)
+tracks runtime validation and outstanding dependency alerts, including Pillow.
 Qwen transcription still uses that environment for alignment and diarization.
 
 Use GitHub private vulnerability reporting if it is offered on the Security tab
