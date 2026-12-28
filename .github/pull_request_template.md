@@ -7,6 +7,10 @@ Describe the problem and the smallest before/after example. Link an issue if the
 Commands run and their results; screenshots for a visible UI change. Use invented data only.
 Mention what you did not test. Please don't attach private data or credentials.
 
-## AI assistance, if used
+## Authorship and sources
 
-Briefly describe what a tool helped with and what you personally checked. AI assistance is welcome; the author remains responsible for the patch.
+Name any AI tools that materially contributed and describe what they wrote,
+changed or tested. Distinguish automated checks from your own review.
+Credit other contributors and link any adapted code, data or assets.
+Identify applicable licenses and notices. Flag unresolved permissions before
+submitting and leave out confidential material.

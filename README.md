@@ -105,6 +105,16 @@ Voice ID is optional and disabled on a new install. Anonymous notes do not requi
 it. A new owner needs their own evaluation and enrollment; no author calibration
 or voiceprint is included. [Voice ID guide](docs/VOICE_ID.md).
 
+## Development credits
+
+Sharan Tulsiani directs the project and defines its meeting workflows.
+OpenAI Codex contributed to [Ollama recovery](https://github.com/St-Gonne/meeting-intelligence-system/pull/20),
+[GPU cleanup checks](https://github.com/St-Gonne/meeting-intelligence-system/pull/24)
+and [recording safeguards](https://github.com/St-Gonne/meeting-intelligence-system/pull/25).
+For the [transcription dependency update](https://github.com/St-Gonne/meeting-intelligence-system/pull/26),
+Codex prepared the pins and documentation and ran the isolated installation
+and short audio checks. Those checks used a single public speech sample.
+
 ## Contributing and verification
 
 ```sh
