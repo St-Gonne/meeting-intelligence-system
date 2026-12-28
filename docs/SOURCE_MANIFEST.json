@@ -883,12 +883,22 @@
     },
     {
       "path": "SECURITY.md",
-      "release_sha256": "8a2124e3227e778be7f13442106bc7e24a867d790311eaad215b0a438a55b8d8",
+      "release_sha256": "4fa1b3cbd4545f459f47d66016abf9ac7881edda53d98195260359fba4e5b013",
       "new_public_file": true
     },
     {
       "path": "docs/DEPENDENCY_SECURITY.md",
-      "release_sha256": "19f86585073c4ad5faba93cf776fdc67514b6cd348beb7650229f6a38893bc4c",
+      "release_sha256": "5f1ac9096d75953ebfef6ad625d7dd8fd1d2f6d289f166255b26b1c06ad099e6",
+      "new_public_file": true
+    },
+    {
+      "path": "requirements-test.txt",
+      "release_sha256": "b1d7cc8635199545ef2f45336039ff83c2466790cae14d0330f564d719c8724e",
+      "new_public_file": true
+    },
+    {
+      "path": "app/test_transcription_pins.py",
+      "release_sha256": "1e8169f88b8ef24b7c51c3958a3dc12cda797e4d2c936950da622ff3310e5d9b",
       "new_public_file": true
     }
   ]

@@ -1,2 +1,4 @@
 # Model-free waveform tests only. No torch, model download or inference.
 numpy==2.4.3
+# Check runtime manifests without installing either model stack:
+# python scripts/test_public.py test_transcription_pins

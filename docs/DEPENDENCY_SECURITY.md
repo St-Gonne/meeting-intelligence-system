@@ -1,6 +1,6 @@
 # Dependency security
 
-The current requirements target the open Torch, Transformers and Filelock
+The current requirements address earlier Torch, Transformers and Filelock
 advisories. Qwen uses Torch 2.14.0. The shared Whisper environment uses the
 matched WhisperMLX 4.0.0, Torch 2.15.0, TorchAudio 2.11.1, TorchVision 0.29.2
 and TorchCodec 0.17.0 versions, with the WhisperMLX-required pyannote update.
@@ -8,11 +8,26 @@ Both environments pin Transformers 5.25.0, Hugging Face Hub 2.4.0,
 Tokenizers 0.23.3 and Filelock 4.3.0.
 
 [Issue #15](https://github.com/St-Gonne/meeting-intelligence-system/issues/15)
-tracks validation and default-branch alert closure. The
-[Pillow alert](https://github.com/St-Gonne/meeting-intelligence-system/security/dependabot/213)
-has no patched version listed. Keep the full runtime security warning until
-remaining alerts have been reviewed. Use new environments and trusted model
-assets. Qwen still uses the shared Whisper runtime for alignment and diarization.
+tracks validation and default-branch alert closure. Keep the full runtime
+warning until remaining alerts have been reviewed. Use new environments and
+trusted model assets. Qwen uses the shared Whisper runtime for alignment
+and diarization.
+
+## 28 December 2026 dependency review
+
+- All three runtime lists pin Transformers 5.25.0, the first patched release
+  for [GHSA-p9cj-vqc4-6qf6](https://github.com/advisories/GHSA-p9cj-vqc4-6qf6).
+  The [October root graph submission](https://github.com/St-Gonne/meeting-intelligence-system/actions/runs/39766444908)
+  also indexed the Qwen file at 5.17.0. The [December update](https://github.com/St-Gonne/meeting-intelligence-system/actions/runs/51899350362)
+  refreshed the app directories only. Recheck the root graph after merging.
+  Run `python scripts/test_public.py test_transcription_pins` to catch an
+  older pin or a mismatch between the direct Qwen list and its snapshot.
+- The Whisper snapshot contains Pillow 13.0.0. The
+  [ImageMath advisory](https://github.com/advisories/GHSA-rr9w-vmjp-9cg9)
+  lists no patched release as of this review. No direct ImageMath calls were
+  found in the application. Indirect use through dependencies remains unverified.
+  Keep the alert open and validate a patched release in a separate environment
+  when available.
 
 ## Apple Silicon validation
 
